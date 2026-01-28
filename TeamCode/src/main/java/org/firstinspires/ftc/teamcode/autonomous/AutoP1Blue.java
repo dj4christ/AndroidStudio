@@ -55,7 +55,7 @@ public class AutoP1Blue extends LinearOpMode{
 
         RotateLeft();
 
-        sleep(10);
+        sleep(5);
 
         // Stop the backward motion and shoot inventory
         StopMotion();
@@ -66,28 +66,28 @@ public class AutoP1Blue extends LinearOpMode{
         StopMotion();
         RotateLeft();
 
-        sleep(500);
+        sleep(370);
 
         StopMotion();
         DriveLeft();
 
-        sleep(1700);
+        sleep(2000);
 
         StopMotion();
 
         StopMotion();
         assist.setPower(-0.5);
         intake.setPower(-0.9);
-        right_front_assist.setPower(-0.8);
-        left_front_assist.setPower(0.8);
+        right_front_assist.setPower(0.8);
+        left_front_assist.setPower(-0.8);
         DriveForward();
 
         sleep(2650);
 
         StopMotion();
         intake.setPower(-0.6);
-        right_front_assist.setPower(-0.8);
-        left_front_assist.setPower(0.8);
+        right_front_assist.setPower(0.8);
+        left_front_assist.setPower(-0.8);
 
         sleep(500);
 
@@ -100,6 +100,16 @@ public class AutoP1Blue extends LinearOpMode{
         DriveRight();
 
         sleep(2000);
+
+        StopMotion();
+        RotateRight();
+
+        sleep(450);
+
+        StopMotion();
+        DriveBackward();
+
+        sleep(200);
 
         StopMotion();
         ShootCollection();
@@ -119,8 +129,8 @@ public class AutoP1Blue extends LinearOpMode{
         StopMotion();
         assist.setPower(-0.5);
         intake.setPower(-0.9);
-        right_front_assist.setPower(-0.8);
-        left_front_assist.setPower(0.8);
+        right_front_assist.setPower(0.8);
+        left_front_assist.setPower(-0.8);
         DriveForward();
 
     }

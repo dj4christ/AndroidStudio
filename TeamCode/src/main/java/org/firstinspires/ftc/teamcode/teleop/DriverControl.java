@@ -41,7 +41,7 @@ public class DriverControl extends OpMode {
         back_left.setDirection(DcMotor.Direction.REVERSE);
         front_right.setDirection(DcMotor.Direction.FORWARD);
         back_right.setDirection(DcMotor.Direction.FORWARD);
-        multiplyer = 0.5;
+        multiplyer = 0.7;
     }
 
     @Override
@@ -68,22 +68,36 @@ public class DriverControl extends OpMode {
         }
 
         intake.setPower(gamepad2.right_stick_y);
-        right_front_assist.setPower(-gamepad2.right_stick_y/1.4);
-        left_front_assist.setPower(gamepad2.right_stick_y/1.4);
+        right_front_assist.setPower(-gamepad2.right_stick_y*0.8);
+        left_front_assist.setPower(gamepad2.right_stick_y*0.8);
         assist.setPower(gamepad2.left_stick_y/2);
 
         if (gamepad2.right_trigger >= 0.5) {
             blocker.setPosition(0.8);
-            launch.setPower(-1);
+            launch.setPower(-0.9);
+
         } else if (gamepad2.left_trigger >= 0.5) {
             launch.setPower(0);
             blocker.setPosition(0.1);
         }
 
-        front_left.setPower(speeds[0]*multiplyer);
-        front_right.setPower(speeds[1]*multiplyer);
-        back_left.setPower(speeds[2]*multiplyer);
-        back_right.setPower(speeds[3]*multiplyer);
+        if (gamepad1.right_trigger >= 0.5) {
+            front_left.setPower(speeds[0]*1);
+            front_right.setPower(speeds[1]*1);
+            back_left.setPower(speeds[2]*1);
+            back_right.setPower(speeds[3]*1);
+        } else if (gamepad1.left_trigger >= 0.5){
+            front_left.setPower(speeds[0]*0.2);
+            front_right.setPower(speeds[1]*0.2);
+            back_left.setPower(speeds[2]*0.2);
+            back_right.setPower(speeds[3]*0.2);
+        } else {
+            front_left.setPower(speeds[0]*multiplyer);
+            front_right.setPower(speeds[1]*multiplyer);
+            back_left.setPower(speeds[2]*multiplyer);
+            back_right.setPower(speeds[3]*multiplyer);
+        }
+
 
         telemetry.addData("FL", speeds[0]);
         telemetry.addData("FR", speeds[1]);

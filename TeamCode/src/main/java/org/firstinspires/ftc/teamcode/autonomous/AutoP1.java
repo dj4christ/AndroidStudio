@@ -5,9 +5,7 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.Servo;
-import com.qualcomm.robotcore.hardware.DcMotorController;
 
-import org.firstinspires.ftc.teamcode.teleop.DriverControl;
 @Autonomous(name="AutoP1-Red", group="Concept")
 public class AutoP1 extends LinearOpMode{
     DcMotor right_front;
@@ -20,8 +18,6 @@ public class AutoP1 extends LinearOpMode{
     Servo blocker;
     CRServo left_front_assist = null;
     CRServo right_front_assist = null;
-
-    double multiplyer;
 
     public void runOpMode() throws InterruptedException {
 
@@ -42,7 +38,6 @@ public class AutoP1 extends LinearOpMode{
         left_back.setDirection(DcMotor.Direction.REVERSE);
         right_front.setDirection(DcMotor.Direction.FORWARD);
         right_back.setDirection(DcMotor.Direction.FORWARD);
-        multiplyer = 0.3;
 
         blocker.setPosition(0.1);
 
@@ -50,59 +45,124 @@ public class AutoP1 extends LinearOpMode{
 
         sleep(100);
 
-        // Move backward to a position where shooting is viable
-        DriveBackward();
+        // Move backward to a position where shooting is possible
+        DriveBackward(1);
 
-        sleep(1200);
+        sleep(250);
 
-        launch.setPower(-0.9);
-        RotateRight();
+        RotateRight(0.4);
 
-        sleep(10);
+        sleep(5);
 
         // Stop the backward motion and shoot inventory
         StopMotion();
         ShootCollection();
 
-        sleep(3900);
+        sleep(3000);
 
         StopMotion();
-        RotateRight();
+        RotateRight(0.5);
 
         sleep(250);
 
         StopMotion();
-        DriveRight();
+        DriveBackward(0.5);
 
-        sleep(1700);
+        sleep(300);
 
         StopMotion();
+        DriveRight(1);
+
+        sleep(300);
+
+        StopMotion();
+
+        StopMotion();
+        assist.setPower(-0.35);
+        intake.setPower(-1);
+        right_front_assist.setPower(1);
+        left_front_assist.setPower(-1);
+        DriveForward(0.2);
+
+        sleep(3100);
+
+        StopMotion();
+        intake.setPower(-0.6);
+        right_front_assist.setPower(0.8);
+        left_front_assist.setPower(-0.8);
+
+        sleep(800);
+
+        StopMotion();
+        DriveBackward(1);
+
+        sleep(300);
+
+        StopMotion();
+        DriveLeft(0.8);
+
+        sleep(700);
+
+        StopMotion();
+        RotateLeft(0.4);
+
+        sleep(210);
+
+        StopMotion();
+        DriveBackward(0.3);
+
+        sleep(200);
+
+        StopMotion();
+        ShootCollection();
+
+        sleep(4100);
+
+        StopMotion();
+        RotateRight(0.4);
+
+        sleep(210);
+
+        StopMotion();
+        DriveBackward(1);
+
+        sleep(100);
+
+        StopMotion();
+        DriveRight(0.6);
+
+        sleep(1540);
 
         StopMotion();
         assist.setPower(-0.5);
         intake.setPower(-0.9);
-        right_front_assist.setPower(-0.8);
-        left_front_assist.setPower(0.8);
-        DriveForward();
+        right_front_assist.setPower(0.8);
+        left_front_assist.setPower(-0.8);
+        DriveForward(0.24);
 
-        sleep(2650);
+        sleep(3200);
 
         StopMotion();
         intake.setPower(-0.6);
-        right_front_assist.setPower(-0.8);
-        left_front_assist.setPower(0.8);
-
-        sleep(500);
-
-        StopMotion();
-        DriveBackward();
+        right_front_assist.setPower(0.8);
+        left_front_assist.setPower(-0.8);
 
         sleep(1000);
 
         StopMotion();
-        DriveLeft();
+        DriveBackward(1);
 
-        sleep(2000);
+        sleep(300);
+
+        StopMotion();
+        DriveLeft(0.6);
+
+        sleep(1540);
+
+        StopMotion();
+        RotateLeft(0.22);
+
+        sleep(210);
 
         StopMotion();
         ShootCollection();
@@ -110,55 +170,44 @@ public class AutoP1 extends LinearOpMode{
         sleep(4000);
 
         StopMotion();
-        RotateRight();
+        DriveRight(1);
 
-        sleep(250);
-
-        StopMotion();
-        DriveRight();
-
-        sleep(1700);
+        sleep(300);
 
         StopMotion();
-        assist.setPower(-0.5);
-        intake.setPower(-0.9);
-        right_front_assist.setPower(0.8);
-        left_front_assist.setPower(0.8);
-        DriveForward();
-
     }
-    public void DriveForward() {
+    public void DriveForward(double multiplyer) {
 
-        left_front.setPower(0.2);
-        left_back.setPower(0.2);
-        right_front.setPower(0.2);
-        right_back.setPower(0.2);
+        left_front.setPower(multiplyer);
+        left_back.setPower(multiplyer);
+        right_front.setPower(multiplyer);
+        right_back.setPower(multiplyer);
     }
-    public void DriveBackward() {
+    public void DriveBackward(double multiplyer) {
         left_front.setPower(-multiplyer);
         left_back.setPower(-multiplyer);
         right_front.setPower(-multiplyer);
         right_back.setPower(-multiplyer);
     }
-    public void DriveLeft() {
+    public void DriveLeft(double multiplyer) {
         left_front.setPower(-multiplyer);
         left_back.setPower(multiplyer);
         right_front.setPower(multiplyer);
         right_back.setPower(-multiplyer);
     }
-    public void DriveRight() {
+    public void DriveRight(double multiplyer) {
         left_front.setPower(multiplyer);
         left_back.setPower(-multiplyer);
         right_front.setPower(-multiplyer);
         right_back.setPower(multiplyer);
     }
-    public void RotateLeft() {
+    public void RotateLeft(double multiplyer) {
         left_front.setPower(-multiplyer);
         left_back.setPower(-multiplyer);
         right_front.setPower(multiplyer);
         right_back.setPower(multiplyer);
     }
-    public void RotateRight() {
+    public void RotateRight(double multiplyer) {
         left_front.setPower(multiplyer);
         left_back.setPower(multiplyer);
         right_front.setPower(-multiplyer);

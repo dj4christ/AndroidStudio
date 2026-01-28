@@ -5,6 +5,8 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.Servo;
 
+import java.util.concurrent.RecursiveTask;
+
 @Autonomous(name="AutoP2", group="Concept")
 public class AutoP2 extends LinearOpMode{
     DcMotor right_front;
@@ -39,14 +41,14 @@ public class AutoP2 extends LinearOpMode{
         waitForStart();
 
         // Move backward to a position where shooting is viable
-        DriveForward(0.8);
+        DriveForward(0.7);
 
-        sleep(4000);
+        sleep(2000);
 
         StopMotion();
         RotateRight(0.3);
 
-        sleep(500);
+        sleep(300);
 
         // Stop the backward motion and shoot inventory
         StopMotion();
@@ -55,42 +57,41 @@ public class AutoP2 extends LinearOpMode{
         sleep(4000);
 
         StopMotion();
-        RotateRight(0.3);
+        RotateRight(0.25);
 
         sleep(100);
 
         StopMotion();
-        DriveRight(1);
+        DriveBackward(1);
 
-        sleep(1700);
+        sleep(1000);
 
         StopMotion();
+        RotateRight(1);
+
+        sleep(500);
 
         StopMotion();
         assist.setPower(-0.5);
         intake.setPower(-0.9);
         DriveForward(0.2);
 
-        sleep(2500);
+        sleep(1500);
 
         StopMotion();
         intake.setPower(-0.6);
 
-        sleep(500);
+        sleep(300);
 
         StopMotion();
-        DriveBackward(0.5);
+        DriveBackward(1);
 
-        sleep(900);
+        sleep(1000);
 
         StopMotion();
-        DriveLeft(1);
+        RotateRight(1);
 
-        sleep(1700);
-
-        RotateLeft(0.5);
-
-        sleep(20);
+        sleep(300);
 
         StopMotion();
         ShootCollection();
